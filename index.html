@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikini Vault | Premium Swimwear Nigeria</title>
+    <style>
+        /* === CRITICAL CSS === */
+        :root {
+            --aquamarine: #7FFFD4;
+            --turquoise: #40E0D0;
+            --coral: #FF7F50;
+            --navy: #000080;
+            --sand: #F5F5DC;
+            --white: #FFFFFF;
+            --dark: #1a1a1a;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 128, 0.1), 0 2px 4px -1px rgba(0, 0, 128, 0.06);
+            --radius: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5dc;
+            color: #000080;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === ADMIN ENHANCEMENTS === */
+        .admin-tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .security-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-details-modal {
+            max-width: 600px;
+        }
+
+        .product-editor-form input,
+        .product-editor-form textarea,
+        .product-editor-form select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+
+        .uploaded-image-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .uploaded-image-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .image-actions {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .uploaded-image-item:hover .image-actions {
+            opacity: 1;
+        }
+
+        .image-action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+        }
+
+        .image-action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* === BUTTONS === */
+        .cta-button, .shop-now-button, .explore-button, .sale-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            border: none;
+        }
+
+        .cta-button:active, .shop-now-button:active, .explore-button:active, .sale-button:active {
+            transform: translateY(1px);
+        }
+
+        /* === CART MANAGEMENT === */
+        .cart-management {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+        }
+
+        .clear-cart-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .clear-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .remove-item-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            transform: scale(1.1);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: var(--navy);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--turquoise);
+            color: white;
+            border-color: var(--turquoise);
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* === FOOTER EDITOR === */
+        .footer-editor {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+        }
+
+        .footer-section-editor {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+        }
+
+        .footer-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            margin-top: 0.5rem;
+            font-family: inherit;
+        }
+
+        .footer-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            margin-top: 0.5rem;
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* === ADMIN SPECIFIC === */
+        .secret-admin-access {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1001;
+            opacity: 0.1;
+            transition: opacity 0.3s ease;
+            background: rgba(0, 0, 128, 0.05);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secret-admin-access:hover {
+            opacity: 1;
+            background: rgba(0, 0, 128, 0.8);
+        }
+
+        .secret-admin-access button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(64, 224, 208, 0.3);
+            color: white;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--coral);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 2;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-popup {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: popupAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes popupAppear {
+            0% {
+                transform: translateX(-50%) scale(0) translateY(20px);
+                opacity: 0;
+            }
+            70% {
+                transform: translateX(-50%) scale(1.1) translateY(-5px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes popupDisappear {
+            to {
+                transform: translateX(-50%) scale(0) translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        .social-editor {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+        }
+
+        .social-input-group {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+        }
+
+        .social-input-group i {
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        /* === BASE STYLES === */
+        .preload-bg {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzQwRTBEMDtzdG9wLW9wYWNpdHk6MC4xIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojN0ZGRkQ0O3N0b3Atb3BhY2l0eTowLjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+');
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(64, 224, 208, 0.1) 0%, 
+                    rgba(127, 255, 212, 0.1) 100%),
+                linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.3)),
+                url('https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') 
+                center center / cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, rgba(0, 0, 128, 0.6), rgba(64, 224, 208, 0.4)),
+                linear-gradient(rgba(245, 245, 220, 0.2), transparent);
+            z-index: 1;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            font-size: 1.75rem;
+            color: transparent;
+            background: linear-gradient(90deg, var(--aquamarine), var(--turquoise));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .cart-btn-main {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1001;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.25rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-btn-main:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(64, 224, 208, 0.3);
+            animation: none;
+        }
+
+        .cart-count-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--coral);
+            color: white;
+            font-size: 0.75rem;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, var(--aquamarine), var(--turquoise));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            text-shadow: none;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 224, 208, 0.4);
+            border-color: white;
+            color: white;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 1rem;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(64, 224, 208, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.25rem;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin: 0.5rem 0;
+        }
+
+        .product-price::before {
+            content: '₦';
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, var(--turquoise), #20c0b0);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 3rem 0 2rem;
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--aquamarine), var(--turquoise));
+            border-radius: 2px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal {
+            max-width: 400px;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .confirm-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--aquamarine), var(--turquoise));
+            color: var(--navy);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            padding: 0.75rem 1.5rem;
+            background: #e2e8f0;
+            color: #64748b;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* Empty Cart State */
+        .empty-cart-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #64748b;
+        }
+
+        .empty-cart-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+            color: var(--turquoise);
+        }
+
+        /* Cart Item Styles */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            gap: 1rem;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            color: var(--coral);
+            font-weight: bold;
+        }
+
+        /* Notification Animations */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+                background-position: 60% center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+                margin: 0 auto;
+            }
+            
+            .cta-button {
+                display: block;
+                margin: 0.5rem auto;
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .cta-button.secondary {
+                margin-left: 0;
+            }
+
+            .secret-admin-access {
+                top: 60px;
+                left: 10px;
+            }
+
+            .cart-management {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .clear-cart-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .admin-tab-nav {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .cart-btn-main {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preload background image -->
+    <div class="preload-bg"></div>
+    
+    <!-- Hidden Admin Access -->
+    <div class="secret-admin-access" id="secretAdminAccess">
+        <button id="secretAdminBtn" aria-label="Admin Access" title="Admin Access">
+            <i class="fas fa-key"></i>
+        </button>
+    </div>
+    
+    <!-- Floating Cart Button -->
+    <button class="cart-btn-main" id="cartBtnMain" aria-label="Shopping Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count-badge" id="cartCountMain">0</span>
+    </button>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <div class="logo">Bikini Vault</div>
+            <nav>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <a href="#shop" class="cta-button shop-now-button" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-store"></i> Shop Now
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Perfect <span class="hero-gradient">African Beach</span> Style</h1>
+                <p>Premium swimwear designed for the confident Nigerian woman. Experience luxury that celebrates your beauty under the African sun.</p>
+                <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-start;">
+                    <a href="#shop" class="cta-button explore-button" id="exploreCollectionBtn">
+                        <i class="fas fa-sun"></i> Explore Collection
+                    </a>
+                    <a href="#collections" class="cta-button secondary sale-button" id="summerSaleBtn">
+                        <i class="fas fa-umbrella-beach"></i> Summer Sale
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section style="background: white; padding: 4rem 0;" id="shop">
+        <div class="container">
+            <h2 class="section-title">Featured Collections</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Summer Sale Section -->
+    <section style="background: linear-gradient(135deg, rgba(255, 127, 80, 0.1), rgba(255, 127, 80, 0.05)); padding: 4rem 0;" id="collections">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--coral);">Summer Sale</h2>
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.1rem; color: #4a5568;">
+                Get up to 40% off on selected beachwear collections. Limited time offer!
+            </p>
+            <div class="products-grid" id="saleProductsGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section style="background: linear-gradient(135deg, rgba(127, 255, 212, 0.1), rgba(64, 224, 208, 0.1)); padding: 4rem 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div>
+                    <h2 style="font-size: 2.5rem; color: var(--navy); margin-bottom: 1.5rem;">
+                        Designed for the <span style="color: var(--turquoise);">African Woman</span>
+                    </h2>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: #4a5568; margin-bottom: 2rem;">
+                        At Bikini Vault, we celebrate the beauty and confidence of Nigerian women. Our swimwear combines 
+                        premium fabrics with designs inspired by Africa's vibrant colors and landscapes.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h3 style="color: var(--turquoise); margin-bottom: 0.5rem;">
+                                <i class="fas fa-check-circle"></i> Premium Quality
+                            </h3>
+                            <p style="font-size: 0.9rem;">Luxury fabrics that last</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--turquoise); margin-bottom: 0.5rem;">
+                                <i class="fas fa-shipping-fast"></i> Free Shipping
+                            </h3>
+                            <p style="font-size: 0.9rem;">Across Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);">
+                        <img src="https://images.unsplash.com/photo-1519821172144-4f87d85de2a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="African beach fashion" 
+                             style="width: 100%; height: 400px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div style="padding: 1.5rem; border-bottom: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 1.5rem; color: var(--navy);">
+                        <i class="fas fa-shopping-bag"></i> Your Shopping Cart
+                    </h3>
+                    <button id="closeModal" style="background: none; border: none; font-size: 1.5rem; color: var(--gray); cursor: pointer;">
+                        &times;
+                    </button>
+                </div>
+            </div>
+            
+            <div style="padding: 1.5rem;">
+                <!-- Cart Management -->
+                <div class="cart-management" id="cartManagement" style="display: none;">
+                    <div style="font-weight: 600; color: var(--navy);">
+                        <span id="cartItemsCount">0 items</span>
+                    </div>
+                    <button class="clear-cart-btn" id="clearCartBtn">
+                        <i class="fas fa-trash"></i> Clear Cart
+                    </button>
+                </div>
+                
+                <div id="cartItems"></div>
+                
+                <!-- Cart Total -->
+                <div id="cartTotalSection" style="display: none; border-top: 2px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Tax (10%):</span>
+                        <span id="cartTax">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Shipping:</span>
+                        <span>₦1,500</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem;">
+                        <span>Total:</span>
+                        <span id="cartTotal">₦0</span>
+                    </div>
+                </div>
+
+                <!-- Payment Options -->
+                <div id="paymentSection" style="display: none; margin-top: 1.5rem;">
+                    <h4 style="margin-bottom: 1rem;">Payment Method</h4>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <button class="payment-option active" data-method="card" style="flex: 1; padding: 0.75rem; border: 2px solid var(--turquoise); background: white; border-radius: var(--radius); cursor: pointer;">
+                            Card
+                        </button>
+                        <button class="payment-option" data-method="transfer" style="flex: 1; padding: 0.75rem; border: 2px solid #e2e8f0; background: white; border-radius: var(--radius); cursor: pointer;">
+                            Bank Transfer
+                        </button>
+                    </div>
+
+                    <!-- Bank Transfer Details -->
+                    <div id="bankTransferSection" style="display: none;">
+                        <div style="background: linear-gradient(135deg, rgba(127, 255, 212, 0.1), rgba(64, 224, 208, 0.1)); border-radius: var(--radius); padding: 1rem; margin: 1rem 0; border: 1px solid rgba(64, 224, 208, 0.3);">
+                            <h4 style="margin-bottom: 1rem; color: var(--navy);">Transfer Details</h4>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(64, 224, 208, 0.2);">
+                                <span>Bank:</span>
+                                <span id="bankName">First Bank Nigeria</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(64, 224, 208, 0.2);">
+                                <span>Account:</span>
+                                <span id="accountNumber">3098765432</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(64, 224, 208, 0.2);">
+                                <span>Name:</span>
+                                <span id="accountName">Bikini Vault Ltd</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(64, 224, 208, 0.2);">
+                                <span>Amount:</span>
+                                <span id="transferAmount">₦0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                                <span>Reference:</span>
+                                <span id="transferRef">BKV-0000</span>
+                            </div>
+                            <button class="copy-btn" id="copyAccountBtn" style="width: 100%; margin-top: 1rem; padding: 0.75rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer;">
+                                <i class="fas fa-copy"></i> Copy Bank Details
+                            </button>
+                        </div>
+                        
+                        <div style="margin: 1rem 0;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Upload Transfer Receipt</label>
+                            <input type="file" id="receiptUpload" accept="image/*,.pdf" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius);">
+                        </div>
+                    </div>
+
+                    <!-- Checkout Form -->
+                    <div style="margin-top: 1.5rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Full Name</label>
+                            <input type="text" id="customerName" placeholder="Enter your full name" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius);">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Phone Number</label>
+                            <input type="tel" id="customerPhone" placeholder="08123456789" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius);">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Delivery Address</label>
+                            <textarea id="deliveryAddress" rows="3" placeholder="Enter your complete address in Nigeria" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Messages -->
+                        <div id="errorMessage" style="display: none; background: #fee2e2; color: var(--error); padding: 1rem; border-radius: var(--radius); margin: 1rem 0;"></div>
+                        <div id="successMessage" style="display: none; background: #d1fae5; color: var(--success); padding: 1rem; border-radius: var(--radius); margin: 1rem 0;"></div>
+
+                        <button id="placeOrderBtn" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--aquamarine), var(--turquoise)); color: var(--navy); border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            <i class="fas fa-check"></i> Complete Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content confirmation-modal">
+            <div style="padding: 1.5rem;">
+                <h3 style="font-size: 1.25rem; color: var(--navy); margin-bottom: 1rem;">
+                    <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> Clear Cart?
+                </h3>
+                <p style="color: #4a5568; margin-bottom: 1.5rem;">
+                    Are you sure you want to remove all items from your cart? This action cannot be undone.
+                </p>
+                <div class="confirmation-actions">
+                    <button class="cancel-btn" id="cancelClearBtn">Cancel</button>
+                    <button class="confirm-btn" id="confirmClearBtn">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content" style="max-width: 900px; max-height: 80vh;">
+            <div style="padding: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.5rem; color: var(--navy);">
+                        <i class="fas fa-cog"></i> Admin Dashboard
+                    </h3>
+                    <button id="closeAdminModal" style="background: none; border: none; font-size: 1.5rem; color: var(--gray); cursor: pointer;">
+                        &times;
+                    </button>
+                </div>
+                
+                <!-- Enhanced Admin Login -->
+                <div id="adminLoginSection" style="text-align: center; padding: 3rem;">
+                    <div style="max-width: 400px; margin: 0 auto; background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-lock"></i> Admin Authentication
+                        </h4>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; text-align: left; margin-bottom: 0.5rem; font-weight: 600;">Username</label>
+                            <input type="text" id="adminUsername" placeholder="Enter admin username" 
+                                   style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); font-size: 1rem;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; text-align: left; margin-bottom: 0.5rem; font-weight: 600;">Primary Password</label>
+                            <input type="password" id="adminPrimaryPassword" placeholder="Primary password" 
+                                   style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); font-size: 1rem;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; text-align: left; margin-bottom: 0.5rem; font-weight: 600;">Secondary Password</label>
+                            <input type="password" id="adminSecondaryPassword" placeholder="Secondary password" 
+                                   style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); font-size: 1rem;">
+                        </div>
+                        
+                        <div id="adminLoginError" style="display: none; background: #fee2e2; color: var(--error); padding: 0.75rem; border-radius: var(--radius); margin-bottom: 1rem; text-align: left; font-size: 0.9rem;"></div>
+                        
+                        <button id="adminLoginBtn" style="width: 100%; padding: 0.75rem; background: var(--navy); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600; font-size: 1rem;">
+                            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Admin Dashboard -->
+                <div id="adminDashboard" style="display: none;">
+                    <!-- Tab Navigation -->
+                    <div class="admin-tab-nav">
+                        <button class="admin-tab active" data-tab="social">
+                            <i class="fas fa-link"></i> Social Media
+                        </button>
+                        <button class="admin-tab" data-tab="footer">
+                            <i class="fas fa-edit"></i> Footer Content
+                        </button>
+                        <button class="admin-tab" data-tab="media">
+                            <i class="fas fa-images"></i> Media Library
+                        </button>
+                        <button class="admin-tab" data-tab="products">
+                            <i class="fas fa-store"></i> Products
+                        </button>
+                        <button class="admin-tab" data-tab="orders">
+                            <i class="fas fa-shopping-bag"></i> Orders
+                        </button>
+                        <button class="admin-tab" data-tab="security">
+                            <i class="fas fa-user-shield"></i> Security
+                        </button>
+                        <button class="admin-tab" data-tab="analytics">
+                            <i class="fas fa-chart-line"></i> Analytics
+                        </button>
+                    </div>
+                    
+                    <!-- Social Media Tab -->
+                    <div id="socialTab" class="admin-tab-content">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--navy);">
+                                    <i class="fas fa-link"></i> Social Media Links
+                                </h4>
+                                <div class="social-editor">
+                                    <div class="social-input-group">
+                                        <i class="fab fa-instagram" style="color: #E1306C;"></i>
+                                        <input type="url" id="instagramUrl" placeholder="Instagram URL" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); width: 100%;">
+                                    </div>
+                                    <div class="social-input-group">
+                                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                                        <input type="url" id="whatsappUrl" placeholder="WhatsApp URL" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); width: 100%;">
+                                    </div>
+                                    <div class="social-input-group">
+                                        <i class="fab fa-facebook" style="color: #1877F2;"></i>
+                                        <input type="url" id="facebookUrl" placeholder="Facebook URL" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); width: 100%;">
+                                    </div>
+                                    <div class="social-input-group">
+                                        <i class="fab fa-tiktok" style="color: #000000;"></i>
+                                        <input type="url" id="tiktokUrl" placeholder="TikTok URL" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: var(--radius); width: 100%;">
+                                    </div>
+                                    <button id="saveSocialLinks" style="width: 100%; padding: 0.75rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 1rem; font-weight: 600;">
+                                        <i class="fas fa-save"></i> Save Social Links
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--navy);">
+                                    <i class="fas fa-sync-alt"></i> Animation Settings
+                                </h4>
+                                <div style="background: #f8fafc; padding: 1.5rem; border-radius: var(--radius); border: 1px solid #e2e8f0;">
+                                    <div style="margin-bottom: 1rem;">
+                                        <label style="display: block; margin-bottom: 0.5rem;">
+                                            <input type="checkbox" id="enableAnimations" checked>
+                                            Enable Product Animations
+                                        </label>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <label style="display: block; margin-bottom: 0.5rem;">Animation Duration (seconds)</label>
+                                        <input type="range" id="animationDuration" min="5" max="120" value="45" style="width: 100%;">
+                                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                            <span>5s</span>
+                                            <span id="durationValue">45s</span>
+                                            <span>120s</span>
+                                        </div>
+                                    </div>
+                                    <button id="saveAnimationSettings" style="width: 100%; padding: 0.75rem; background: var(--navy); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                                        <i class="fas fa-check"></i> Save Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer Content Tab -->
+                    <div id="footerTab" class="admin-tab-content" style="display: none;">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-edit"></i> Edit Footer Content
+                        </h4>
+                        
+                        <div class="footer-editor">
+                            <div class="footer-section-editor">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Business Name</label>
+                                <input type="text" id="footerBusinessName" class="footer-input" placeholder="Bikini Vault">
+                            </div>
+                            
+                            <div class="footer-section-editor">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Tagline</label>
+                                <input type="text" id="footerTagline" class="footer-input" placeholder="Premium African Swimwear · Based in Akure, Nigeria">
+                            </div>
+                            
+                            <div class="footer-section-editor">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Footer Links</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                    <input type="text" id="footerLink1" class="footer-input" placeholder="Contact">
+                                    <input type="text" id="footerLink2" class="footer-input" placeholder="Delivery Info">
+                                    <input type="text" id="footerLink3" class="footer-input" placeholder="Returns">
+                                    <input type="text" id="footerLink4" class="footer-input" placeholder="Size Guide">
+                                </div>
+                            </div>
+                            
+                            <div class="footer-section-editor">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Copyright Text</label>
+                                <textarea id="footerCopyright" class="footer-textarea" placeholder="© 2024 Bikini Vault · Celebrating African Beauty · All rights reserved."></textarea>
+                            </div>
+                            
+                            <button id="saveFooterContent" style="width: 100%; padding: 0.75rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 1rem; font-weight: 600;">
+                                <i class="fas fa-save"></i> Save Footer Content
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Media Library Tab -->
+                    <div id="mediaTab" class="admin-tab-content" style="display: none;">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-images"></i> Media Library
+                        </h4>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <div style="background: white; padding: 1.5rem; border-radius: var(--radius); border: 2px dashed #d1d5db; text-align: center; cursor: pointer;" 
+                                     id="imageUploadArea">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--turquoise); margin-bottom: 1rem;"></i>
+                                    <h5 style="margin-bottom: 0.5rem; color: var(--navy);">Upload Images</h5>
+                                    <p style="color: #6b7280; margin-bottom: 1rem;">Drag & drop or click to browse</p>
+                                    <input type="file" id="imageUploadInput" multiple accept="image/*" style="display: none;">
+                                    <button onclick="document.getElementById('imageUploadInput').click()" 
+                                            style="padding: 0.5rem 1.5rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer;">
+                                        Select Files
+                                    </button>
+                                </div>
+                                
+                                <!-- Upload Progress -->
+                                <div id="uploadProgress" style="display: none; margin-top: 1rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                        <span>Uploading...</span>
+                                        <span id="uploadPercent">0%</span>
+                                    </div>
+                                    <div style="height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden;">
+                                        <div id="uploadProgressBar" style="height: 100%; background: var(--turquoise); width: 0%; transition: width 0.3s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 style="margin-bottom: 1rem; color: var(--navy);">Upload Instructions</h5>
+                                <div style="background: #f0f9ff; padding: 1rem; border-radius: var(--radius); border: 1px solid #bae6fd;">
+                                    <ol style="margin: 0; padding-left: 1.2rem; color: #0c4a6e;">
+                                        <li style="margin-bottom: 0.5rem;">Click "Select Files" or drag images</li>
+                                        <li style="margin-bottom: 0.5rem;">Supported formats: JPG, PNG, WebP</li>
+                                        <li style="margin-bottom: 0.5rem;">Maximum file size: 5MB per image</li>
+                                        <li style="margin-bottom: 0.5rem;">Images are stored in browser's IndexedDB</li>
+                                        <li>Use images in product management</li>
+                                    </ol>
+                                </div>
+                                
+                                <!-- Image Storage Info -->
+                                <div style="margin-top: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: var(--radius);">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                        <span>Storage Used:</span>
+                                        <strong id="storageUsed">0 MB</strong>
+                                    </div>
+                                    <button id="clearAllImagesBtn" style="width: 100%; padding: 0.5rem; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; border-radius: var(--radius); cursor: pointer; margin-top: 0.5rem;">
+                                        <i class="fas fa-trash"></i> Clear All Images
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Uploaded Images Grid -->
+                        <div style="margin-top: 2rem;">
+                            <h5 style="margin-bottom: 1rem; color: var(--navy);">Uploaded Images</h5>
+                            <div id="uploadedImagesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; max-height: 400px; overflow-y: auto; padding: 1rem; background: #f8fafc; border-radius: var(--radius);"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Management Tab -->
+                    <div id="productsTab" class="admin-tab-content" style="display: none;">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-store"></i> Product Management
+                        </h4>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <!-- Product List -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h5 style="color: var(--navy);">Products (<span id="productCount">0</span>)</h5>
+                                    <button id="addProductBtn" style="padding: 0.5rem 1rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer;">
+                                        <i class="fas fa-plus"></i> Add Product
+                                    </button>
+                                </div>
+                                
+                                <div id="productList" style="background: #f8fafc; border-radius: var(--radius); padding: 1rem; max-height: 400px; overflow-y: auto;"></div>
+                            </div>
+                            
+                            <!-- Product Editor -->
+                            <div id="productEditor" style="display: none;">
+                                <h5 style="margin-bottom: 1rem; color: var(--navy);">Edit Product</h5>
+                                <div style="background: white; padding: 1.5rem; border-radius: var(--radius); border: 1px solid #e2e8f0;">
+                                    <div id="productEditorForm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Orders Management Tab -->
+                    <div id="ordersTab" class="admin-tab-content" style="display: none;">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-shopping-bag"></i> Order Management
+                        </h4>
+                        
+                        <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="order-filter active" data-filter="all" style="padding: 0.5rem 1rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer;">
+                                All Orders
+                            </button>
+                            <button class="order-filter" data-filter="pending" style="padding: 0.5rem 1rem; background: #fef3c7; color: #92400e; border: none; border-radius: var(--radius); cursor: pointer;">
+                                Pending
+                            </button>
+                            <button class="order-filter" data-filter="paid" style="padding: 0.5rem 1rem; background: #d1fae5; color: #065f46; border: none; border-radius: var(--radius); cursor: pointer;">
+                                Paid
+                            </button>
+                            <button class="order-filter" data-filter="shipped" style="padding: 0.5rem 1rem; background: #dbeafe; color: #1e40af; border: none; border-radius: var(--radius); cursor: pointer;">
+                                Shipped
+                            </button>
+                        </div>
+                        
+                        <div id="ordersList" style="max-height: 500px; overflow-y: auto;"></div>
+                    </div>
+                    
+                    <!-- Security Tab -->
+                    <div id="securityTab" class="admin-tab-content" style="display: none;">
+                        <h4 style="margin-bottom: 1.5rem; color: var(--navy);">
+                            <i class="fas fa-user-shield"></i> Security Settings
+                        </h4>
+                        
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                            <h5 style="margin-bottom: 1rem; color: var(--navy);">
+                                <i class="fas fa-key"></i> Change Admin Credentials
+                            </h5>
+                            
+                            <div style="display: grid; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Current Username</label>
+                                    <input type="text" id="currentUsername" class="security-input" value="bikini_admin" readonly style="background: #f1f5f9;">
+                                </div>
+                                
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">New Username</label>
+                                    <input type="text" id="newUsername" class="security-input" placeholder="Enter new username">
+                                </div>
+                                
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Current Primary Password</label>
+                                    <input type="password" id="currentPrimaryPassword" class="security-input" placeholder="Enter current primary password">
+                                </div>
+                                
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">New Primary Password</label>
+                                    <input type="password" id="newPrimaryPassword" class="security-input" placeholder="Enter new primary password">
+                                    <small style="color: #6b7280; font-size: 0.8rem;">Must be at least 8 characters with uppercase, lowercase, and numbers</small>
+                                </div>
+                                
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Current Secondary Password</label>
+                                    <input type="password" id="currentSecondaryPassword" class="security-input" placeholder="Enter current secondary password">
+                                </div>
+                                
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">New Secondary Password</label>
+                                    <input type="password" id="newSecondaryPassword" class="security-input" placeholder="Enter new secondary password">
+                                    <small style="color: #6b7280; font-size: 0.8rem;">Different from primary password</small>
+                                </div>
+                            </div>
+                            
+                            <div id="passwordChangeMessage" style="display: none; padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;"></div>
+                            
+                            <button id="updateCredentialsBtn" style="padding: 0.75rem 1.5rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-save"></i> Update Credentials
+                            </button>
+                        </div>
+                        
+                        <div style="background: #fef2f2; padding: 1.5rem; border-radius: var(--radius); border: 1px solid #fecaca;">
+                            <h5 style="margin-bottom: 1rem; color: #dc2626;">
+                                <i class="fas fa-exclamation-triangle"></i> Session Management
+                            </h5>
+                            <p style="margin-bottom: 1rem; color: #4b5563;">Current session will expire in <span id="sessionTimer">30:00</span> minutes</p>
+                            <button id="logoutAllSessionsBtn" style="padding: 0.75rem 1.5rem; background: #dc2626; color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-sign-out-alt"></i> Logout All Sessions
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics Tab -->
+                    <div id="analyticsTab" class="admin-tab-content" style="display: none;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--navy);">
+                                    <i class="fas fa-chart-line"></i> Store Analytics
+                                </h4>
+                                <div style="background: #f8fafc; padding: 1.5rem; border-radius: var(--radius); border: 1px solid #e2e8f0;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: var(--radius);">
+                                        <span>Total Orders:</span>
+                                        <strong id="totalOrders">0</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: var(--radius);">
+                                        <span>Products in Stock:</span>
+                                        <strong id="productsInStock">6</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: var(--radius);">
+                                        <span>Total Revenue:</span>
+                                        <strong id="totalRevenue">₦0</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: var(--radius);">
+                                        <span>Active Customers:</span>
+                                        <strong id="activeCustomers">0</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: var(--radius);">
+                                        <span>Total Tax Collected:</span>
+                                        <strong id="totalTaxCollected">₦0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--navy);">
+                                    <i class="fas fa-history"></i> Recent Orders
+                                </h4>
+                                <div id="recentOrders" style="background: #f8fafc; padding: 1rem; border-radius: var(--radius); max-height: 300px; overflow-y: auto;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <button id="exportDataBtn" style="padding: 0.75rem 1.5rem; background: var(--navy); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-download"></i> Export Data as JSON
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, var(--navy), #000060); color: white; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="text-align: center;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--aquamarine);" id="footerBusinessNameEl">Bikini Vault</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.9;" id="footerTaglineEl">Premium African Swimwear · Based in Akure, Nigeria</p>
+                
+                <!-- Social Media Icons -->
+                <div class="social-icons" id="socialIcons" style="margin-bottom: 2rem;"></div>
+                
+                <div class="footer-links" id="footerLinks" style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;"></div>
+                <p style="opacity: 0.7; font-size: 0.875rem;" id="footerCopyrightEl">
+                    © 2024 Bikini Vault · Celebrating African Beauty · All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === CONFIGURATION ===
+        const CONFIG = {
+            BANK_DETAILS: {
+                name: "First Bank Nigeria",
+                account: "3098765432",
+                accountName: "Bikini Vault Ltd"
+            },
+            ADMIN_CREDENTIALS: {
+                username: "bikini_admin",
+                primaryPassword: "Admin123!",
+                secondaryPassword: "Secure456!"
+            },
+            SHIPPING_FEE: 1500,
+            TAX_RATE: 0.10, // 10% tax
+            TAX_ENABLED: true,
+            SOCIAL_LINKS: {
+                instagram: "https://instagram.com/bikinivault",
+                whatsapp: "https://wa.me/2348123456789",
+                facebook: "https://facebook.com/bikinivault",
+                tiktok: "https://tiktok.com/@bikinivault"
+            },
+            ANIMATION_SETTINGS: {
+                enabled: true,
+                duration: 45000
+            },
+            FOOTER_CONTENT: {
+                businessName: "Bikini Vault",
+                tagline: "Premium African Swimwear · Based in Akure, Nigeria",
+                links: ["Contact", "Delivery Info", "Returns", "Size Guide"],
+                copyright: "© 2024 Bikini Vault · Celebrating African Beauty · All rights reserved."
+            },
+            SESSION_TIMEOUT: 30 // minutes
+        };
+
+        // === STATE MANAGEMENT ===
+        const state = {
+            cart: [],
+            products: [],
+            orders: [],
+            adminCredentials: CONFIG.ADMIN_CREDENTIALS,
+            socialLinks: CONFIG.SOCIAL_LINKS,
+            animationSettings: CONFIG.ANIMATION_SETTINGS,
+            footerContent: CONFIG.FOOTER_CONTENT,
+            activePopups: [],
+            adminSession: {
+                isAuthenticated: false,
+                loginTime: null,
+                sessionId: null
+            },
+            imageManager: null
+        };
+
+        // === PRODUCT DATA ===
+        const products = [
+            {
+                id: 1,
+                name: "Sahara Sunset Bikini",
+                price: 28500,
+                image: "https://images.unsplash.com/photo-1581338834647-b0fb407c6e59?w=400&h=500&fit=crop",
+                category: "Premium",
+                description: "Inspired by African sunsets",
+                badge: "Hot Seller",
+                sale: false,
+                stock: 10
+            },
+            {
+                id: 2,
+                name: "Turquoise Ocean Set",
+                price: 32500,
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop",
+                category: "New",
+                description: "Vibrant turquoise design",
+                badge: "New Arrival",
+                sale: false,
+                stock: 8
+            },
+            {
+                id: 3,
+                name: "Coral Coast Bikini",
+                price: 27500,
+                originalPrice: 38500,
+                image: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=500&fit=crop",
+                category: "Sale",
+                description: "Coral beach elegance",
+                badge: "30% OFF",
+                sale: true,
+                stock: 5
+            },
+            {
+                id: 4,
+                name: "Aquamarine Wave",
+                price: 29500,
+                image: "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=400&h=500&fit=crop",
+                category: "Premium",
+                description: "Wave-inspired design",
+                badge: "Trending",
+                sale: false,
+                stock: 12
+            },
+            {
+                id: 5,
+                name: "Gold Coast Monokini",
+                price: 38500,
+                originalPrice: 48500,
+                image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=500&fit=crop",
+                category: "Sale",
+                description: "Golden beach glamour",
+                badge: "20% OFF",
+                sale: true,
+                stock: 3
+            },
+            {
+                id: 6,
+                name: "Beach Bliss Set",
+                price: 24500,
+                originalPrice: 34500,
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=500&fit=crop",
+                category: "Sale",
+                description: "Perfect beach companion",
+                badge: "29% OFF",
+                sale: true,
+                stock: 7
+            }
+        ];
+
+        // === IMAGE MANAGER CLASS ===
+        class ImageManager {
+            constructor() {
+                this.dbName = 'BikiniVaultMedia';
+                this.storeName = 'images';
+                this.maxSize = 5 * 1024 * 1024; // 5MB
+                this.initDB();
+            }
+            
+            async initDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(this.dbName, 1);
+                    
+                    request.onupgradeneeded = (event) => {
+                        const db = event.target.result;
+                        if (!db.objectStoreNames.contains(this.storeName)) {
+                            db.createObjectStore(this.storeName, { keyPath: 'id' });
+                        }
+                    };
+                    
+                    request.onsuccess = (event) => {
+                        this.db = event.target.result;
+                        this.updateStorageInfo();
+                        resolve();
+                    };
+                    
+                    request.onerror = (event) => {
+                        reject('Failed to open database');
+                    };
+                });
+            }
+            
+            async uploadImages(files) {
+                const uploadPromises = [];
+                
+                for (const file of files) {
+                    if (file.size > this.maxSize) {
+                        showError(`${file.name} exceeds 5MB limit`);
+                        continue;
+                    }
+                    
+                    if (!file.type.startsWith('image/')) {
+                        showError(`${file.name} is not an image`);
+                        continue;
+                    }
+                    
+                    uploadPromises.push(this.saveImage(file));
+                }
+                
+                return Promise.all(uploadPromises);
+            }
+            
+            async saveImage(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    
+                    reader.onload = async (event) => {
+                        const imageData = {
+                            id: 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                            name: file.name,
+                            type: file.type,
+                            size: file.size,
+                            data: event.target.result,
+                            uploadedAt: new Date().toISOString()
+                        };
+                        
+                        const transaction = this.db.transaction([this.storeName], 'readwrite');
+                        const store = transaction.objectStore(this.storeName);
+                        
+                        const request = store.add(imageData);
+                        
+                        request.onsuccess = () => {
+                            this.updateStorageInfo();
+                            this.displayUploadedImages();
+                            resolve(imageData);
+                        };
+                        
+                        request.onerror = () => reject('Failed to save image');
+                    };
+                    
+                    reader.readAsDataURL(file);
+                });
+            }
+            
+            async getAllImages() {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction([this.storeName], 'readonly');
+                    const store = transaction.objectStore(this.storeName);
+                    const request = store.getAll();
+                    
+                    request.onsuccess = () => resolve(request.result || []);
+                    request.onerror = () => reject('Failed to get images');
+                });
+            }
+            
+            async deleteImage(imageId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction([this.storeName], 'readwrite');
+                    const store = transaction.objectStore(this.storeName);
+                    const request = store.delete(imageId);
+                    
+                    request.onsuccess = () => {
+                        this.updateStorageInfo();
+                        this.displayUploadedImages();
+                        resolve();
+                    };
+                    
+                    request.onerror = () => reject('Failed to delete image');
+                });
+            }
+            
+            async clearAllImages() {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction([this.storeName], 'readwrite');
+                    const store = transaction.objectStore(this.storeName);
+                    const request = store.clear();
+                    
+                    request.onsuccess = () => {
+                        this.updateStorageInfo();
+                        this.displayUploadedImages();
+                        resolve();
+                    };
+                    
+                    request.onerror = () => reject('Failed to clear images');
+                });
+            }
+            
+            async updateStorageInfo() {
+                const images = await this.getAllImages();
+                const totalSize = images.reduce((sum, img) => sum + img.size, 0);
+                const sizeInMB = (totalSize / (1024 * 1024)).toFixed(2);
+                
+                const storageEl = document.getElementById('storageUsed');
+                if (storageEl) {
+                    storageEl.textContent = `${sizeInMB} MB`;
+                }
+            }
+            
+            async displayUploadedImages() {
+                const container = document.getElementById('uploadedImagesGrid');
+                if (!container) return;
+                
+                const images = await this.getAllImages();
+                
+                container.innerHTML = images.map(img => `
+                    <div class="uploaded-image-item">
+                        <div style="position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: #f1f5f9;">
+                            <img src="${img.data}" alt="${img.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 0.5rem; font-size: 0.8rem; color: #4b5563; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                            ${img.name}
+                        </div>
+                        <div class="image-actions">
+                            <button onclick="copyImageURL('${img.data}')" title="Copy URL" class="image-action-btn">
+                                <i class="fas fa-link" style="color: var(--navy);"></i>
+                            </button>
+                            <button onclick="deleteUploadedImage('${img.id}')" title="Delete" class="image-action-btn">
+                                <i class="fas fa-trash" style="color: #dc2626;"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                if (images.length === 0) {
+                    container.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #6b7280;">
+                            <i class="fas fa-images" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                            <p>No images uploaded yet</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // === INITIALIZATION ===
+        function init() {
+            loadData();
+            setupEventListeners();
+            renderProducts();
+            renderSaleProducts();
+            renderSocialIcons();
+            renderFooterContent();
+            updateCartUI();
+            setupScrollEffects();
+            startProductAnimations();
+            checkAdminSession();
+            
+            // Initialize Image Manager
+            state.imageManager = new ImageManager();
+            
+            // Fix button functionality
+            fixButtonFunctionality();
+        }
+
+        function checkAdminSession() {
+            const savedSession = localStorage.getItem('adminSession');
+            if (savedSession) {
+                state.adminSession = JSON.parse(savedSession);
+                if (checkSessionTimeout()) {
+                    startAdminSession();
+                } else {
+                    localStorage.removeItem('adminSession');
+                    state.adminSession = {
+                        isAuthenticated: false,
+                        loginTime: null,
+                        sessionId: null
+                    };
+                }
+            }
+        }
+
+        // === BUTTON FUNCTIONALITY ===
+        function fixButtonFunctionality() {
+            const shopNowBtn = document.querySelector('.shop-now-button');
+            if (shopNowBtn) {
+                shopNowBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('shop').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+
+            const exploreBtn = document.getElementById('exploreCollectionBtn');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('shop').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+
+            const saleBtn = document.getElementById('summerSaleBtn');
+            if (saleBtn) {
+                saleBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('collections').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+        }
+
+        // === PRODUCT RENDERING ===
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            products.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <h3 class="product-title">${product.name}</h3>
+                            <span style="background: ${product.category === 'New' ? 'var(--coral)' : 
+                                product.category === 'Sale' ? 'var(--coral)' : 'var(--navy)'}; 
+                                  color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem;">
+                                ${product.category}
+                            </span>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">
+                            ${product.description}
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span class="product-price">${formatPrice(product.price)}</span>
+                                ${product.originalPrice ? `
+                                    <span style="text-decoration: line-through; color: #94a3b8; margin-left: 0.5rem; font-size: 0.9rem;">
+                                        ₦${formatPrice(product.originalPrice)}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <button class="add-to-cart-btn" data-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                card.querySelector('.add-to-cart-btn').addEventListener('click', () => {
+                    addToCart(product.id);
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function renderSaleProducts() {
+            const grid = document.getElementById('saleProductsGrid');
+            if (!grid) return;
+            
+            const saleProducts = products.filter(p => p.sale);
+            
+            grid.innerHTML = '';
+            
+            saleProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<div class="product-badge" style="background: var(--coral);">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <h3 class="product-title">${product.name}</h3>
+                            <span style="background: var(--coral); color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem;">
+                                SALE
+                            </span>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">
+                            ${product.description}
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span class="product-price">${formatPrice(product.price)}</span>
+                                ${product.originalPrice ? `
+                                    <span style="text-decoration: line-through; color: #94a3b8; margin-left: 0.5rem; font-size: 0.9rem;">
+                                        ₦${formatPrice(product.originalPrice)}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <button class="add-to-cart-btn" data-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                card.querySelector('.add-to-cart-btn').addEventListener('click', () => {
+                    addToCart(product.id);
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // === CART MANAGEMENT ===
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            if (product.stock <= 0) {
+                showNotification(`${product.name} is out of stock`, 'error');
+                return;
+            }
+            
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                if (existing.quantity >= product.stock) {
+                    showNotification(`Only ${product.stock} items available in stock`, 'error');
+                    return;
+                }
+                existing.quantity += 1;
+            } else {
+                state.cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            saveCart();
+            updateCartUI();
+            showNotification(`${product.name} added to cart!`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+            showNotification('Item removed from cart', 'info');
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            const item = state.cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (item && product) {
+                if (newQuantity < 1) {
+                    removeFromCart(productId);
+                } else if (newQuantity > product.stock) {
+                    showNotification(`Only ${product.stock} items available in stock`, 'error');
+                } else {
+                    item.quantity = newQuantity;
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        function clearCart() {
+            state.cart = [];
+            saveCart();
+            updateCartUI();
+            showNotification('Cart cleared successfully', 'info');
+        }
+
+        function calculateCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = CONFIG.SHIPPING_FEE;
+            const tax = CONFIG.TAX_ENABLED ? subtotal * CONFIG.TAX_RATE : 0;
+            const total = subtotal + shipping + tax;
+            
+            return { subtotal, shipping, tax, total };
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCountMain').textContent = totalItems;
+            
+            if (document.getElementById('checkoutModal').classList.contains('active')) {
+                renderCartItems();
+            }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            const cartManagement = document.getElementById('cartManagement');
+            const cartTotalSection = document.getElementById('cartTotalSection');
+            const paymentSection = document.getElementById('paymentSection');
+            
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--navy);">Your cart is empty</h4>
+                        <p style="margin-bottom: 1.5rem; color: #64748b;">Add some products to get started!</p>
+                        <button onclick="closeCart(); document.getElementById('shop').scrollIntoView()" 
+                                style="padding: 0.75rem 1.5rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                            <i class="fas fa-store"></i> Start Shopping
+                        </button>
+                    </div>
+                `;
+                cartManagement.style.display = 'none';
+                cartTotalSection.style.display = 'none';
+                paymentSection.style.display = 'none';
+                return;
+            }
+            
+            container.innerHTML = '';
+            const totals = calculateCartTotals();
+            
+            state.cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">₦${formatPrice(item.price)}</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <button class="remove-item-btn" onclick="removeFromCart(${item.id})" title="Remove item">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('cartItemsCount').textContent = `${state.cart.length} item${state.cart.length !== 1 ? 's' : ''}`;
+            document.getElementById('cartSubtotal').textContent = `₦${formatPrice(totals.subtotal)}`;
+            document.getElementById('cartTax').textContent = `₦${formatPrice(totals.tax)}`;
+            document.getElementById('cartTotal').textContent = `₦${formatPrice(totals.total)}`;
+            document.getElementById('transferAmount').textContent = `₦${formatPrice(totals.total)}`;
+            
+            const ref = `BKV-${Date.now().toString().slice(-6)}`;
+            document.getElementById('transferRef').textContent = ref;
+            
+            cartManagement.style.display = 'flex';
+            cartTotalSection.style.display = 'block';
+            paymentSection.style.display = 'block';
+        }
+
+        function openCart() {
+            renderCartItems();
+            document.getElementById('checkoutModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('checkoutModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // === FOOTER CONTENT ===
+        function renderFooterContent() {
+            const businessNameEl = document.getElementById('footerBusinessNameEl');
+            if (businessNameEl) {
+                businessNameEl.textContent = state.footerContent.businessName;
+            }
+            
+            const taglineEl = document.getElementById('footerTaglineEl');
+            if (taglineEl) {
+                taglineEl.textContent = state.footerContent.tagline;
+            }
+            
+            const linksContainer = document.getElementById('footerLinks');
+            if (linksContainer) {
+                linksContainer.innerHTML = '';
+                state.footerContent.links.forEach(link => {
+                    if (link.trim()) {
+                        const linkEl = document.createElement('a');
+                        linkEl.href = '#';
+                        linkEl.textContent = link;
+                        linkEl.style.cssText = 'color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.2s;';
+                        linkEl.addEventListener('mouseover', () => {
+                            linkEl.style.opacity = '1';
+                            linkEl.style.textDecoration = 'underline';
+                        });
+                        linkEl.addEventListener('mouseout', () => {
+                            linkEl.style.opacity = '0.8';
+                            linkEl.style.textDecoration = 'none';
+                        });
+                        linksContainer.appendChild(linkEl);
+                    }
+                });
+            }
+            
+            const copyrightEl = document.getElementById('footerCopyrightEl');
+            if (copyrightEl) {
+                copyrightEl.textContent = state.footerContent.copyright;
+            }
+        }
+
+        function loadFooterEditor() {
+            document.getElementById('footerBusinessName').value = state.footerContent.businessName;
+            document.getElementById('footerTagline').value = state.footerContent.tagline;
+            document.getElementById('footerCopyright').value = state.footerContent.copyright;
+            
+            state.footerContent.links.forEach((link, index) => {
+                const input = document.getElementById(`footerLink${index + 1}`);
+                if (input) {
+                    input.value = link;
+                }
+            });
+        }
+
+        function saveFooterContent() {
+            state.footerContent = {
+                businessName: document.getElementById('footerBusinessName').value || CONFIG.FOOTER_CONTENT.businessName,
+                tagline: document.getElementById('footerTagline').value || CONFIG.FOOTER_CONTENT.tagline,
+                links: [
+                    document.getElementById('footerLink1').value || '',
+                    document.getElementById('footerLink2').value || '',
+                    document.getElementById('footerLink3').value || '',
+                    document.getElementById('footerLink4').value || ''
+                ].filter(link => link.trim()),
+                copyright: document.getElementById('footerCopyright').value || CONFIG.FOOTER_CONTENT.copyright
+            };
+            
+            localStorage.setItem('bikiniVaultFooterContent', JSON.stringify(state.footerContent));
+            renderFooterContent();
+            showNotification('Footer content saved successfully!', 'success');
+        }
+
+        // === SOCIAL MEDIA ===
+        function renderSocialIcons() {
+            const container = document.getElementById('socialIcons');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const socialPlatforms = [
+                { key: 'instagram', icon: 'fab fa-instagram', label: 'Instagram' },
+                { key: 'whatsapp', icon: 'fab fa-whatsapp', label: 'WhatsApp' },
+                { key: 'facebook', icon: 'fab fa-facebook-f', label: 'Facebook' },
+                { key: 'tiktok', icon: 'fab fa-tiktok', label: 'TikTok' }
+            ];
+            
+            socialPlatforms.forEach(platform => {
+                if (state.socialLinks[platform.key]) {
+                    const link = document.createElement('a');
+                    link.href = state.socialLinks[platform.key];
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'social-icon';
+                    link.title = platform.label;
+                    link.innerHTML = `<i class="${platform.icon}"></i>`;
+                    container.appendChild(link);
+                }
+            });
+        }
+
+        // === ADMIN FUNCTIONS ===
+        function generateSessionId() {
+            return 'admin_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function startAdminSession() {
+            state.adminSession = {
+                isAuthenticated: true,
+                loginTime: new Date(),
+                sessionId: generateSessionId()
+            };
+            localStorage.setItem('adminSession', JSON.stringify(state.adminSession));
+            startSessionTimer();
+        }
+
+        function checkSessionTimeout() {
+            if (!state.adminSession.loginTime) return false;
+            const elapsed = (new Date() - new Date(state.adminSession.loginTime)) / (1000 * 60);
+            return elapsed < CONFIG.SESSION_TIMEOUT;
+        }
+
+        function startSessionTimer() {
+            const timerEl = document.getElementById('sessionTimer');
+            if (!timerEl) return;
+            
+            function updateTimer() {
+                if (!state.adminSession.loginTime) return;
+                
+                const elapsed = (new Date() - new Date(state.adminSession.loginTime)) / (1000 * 60);
+                const remaining = Math.max(0, CONFIG.SESSION_TIMEOUT - Math.floor(elapsed));
+                
+                const minutes = Math.floor(remaining);
+                const seconds = Math.floor((remaining - minutes) * 60);
+                
+                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (remaining <= 0) {
+                    adminLogout();
+                } else {
+                    setTimeout(updateTimer, 1000);
+                }
+            }
+            
+            updateTimer();
+        }
+
+        function adminLogout() {
+            state.adminSession = {
+                isAuthenticated: false,
+                loginTime: null,
+                sessionId: null
+            };
+            localStorage.removeItem('adminSession');
+            closeAdmin();
+            showNotification('Session expired. Please login again.', 'warning');
+        }
+
+        function loadAdminDashboard() {
+            document.getElementById('instagramUrl').value = state.socialLinks.instagram || '';
+            document.getElementById('whatsappUrl').value = state.socialLinks.whatsapp || '';
+            document.getElementById('facebookUrl').value = state.socialLinks.facebook || '';
+            document.getElementById('tiktokUrl').value = state.socialLinks.tiktok || '';
+            
+            document.getElementById('enableAnimations').checked = state.animationSettings.enabled;
+            document.getElementById('animationDuration').value = state.animationSettings.duration / 1000;
+            document.getElementById('durationValue').textContent = `${state.animationSettings.duration / 1000}s`;
+            
+            loadFooterEditor();
+            loadProductList();
+            loadOrderManagement();
+            updateAnalytics();
+            
+            document.getElementById('currentUsername').value = state.adminCredentials.username;
+        }
+
+        function updateAnalytics() {
+            const totalRevenue = state.orders.reduce((sum, order) => sum + order.total, 0);
+            const totalTax = state.orders.reduce((sum, order) => sum + (order.tax || 0), 0);
+            const uniqueCustomers = new Set(state.orders.map(order => order.customer.phone)).size;
+            
+            document.getElementById('totalOrders').textContent = state.orders.length;
+            document.getElementById('productsInStock').textContent = products.reduce((sum, p) => sum + p.stock, 0);
+            document.getElementById('totalRevenue').textContent = `₦${formatPrice(totalRevenue)}`;
+            document.getElementById('activeCustomers').textContent = uniqueCustomers;
+            document.getElementById('totalTaxCollected').textContent = `₦${formatPrice(totalTax)}`;
+            
+            const ordersContainer = document.getElementById('recentOrders');
+            if (state.orders.length === 0) {
+                ordersContainer.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 2rem;">No orders yet</p>';
+            } else {
+                const recentOrders = state.orders.slice(-5).reverse();
+                ordersContainer.innerHTML = recentOrders.map(order => `
+                    <div style="background: white; padding: 0.75rem; border-radius: var(--radius); margin-bottom: 0.5rem; border-left: 4px solid ${order.status === 'paid' ? 'var(--success)' : 'var(--warning)'};">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                            <strong>Order #${order.id.toString().slice(-6)}</strong>
+                            <span style="color: var(--coral);">₦${formatPrice(order.total)}</span>
+                        </div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">
+                            ${order.customer.name}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                            <span>${order.date}</span>
+                            <span style="background: ${order.status === 'paid' ? 'var(--success)' : 'var(--warning)'}; 
+                                  color: white; padding: 0.1rem 0.5rem; border-radius: 10px;">
+                                ${order.status}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function saveSocialLinks() {
+            state.socialLinks = {
+                instagram: document.getElementById('instagramUrl').value,
+                whatsapp: document.getElementById('whatsappUrl').value,
+                facebook: document.getElementById('facebookUrl').value,
+                tiktok: document.getElementById('tiktokUrl').value
+            };
+            
+            localStorage.setItem('bikiniVaultSocialLinks', JSON.stringify(state.socialLinks));
+            renderSocialIcons();
+            showNotification('Social links saved successfully!', 'success');
+        }
+
+        function saveAnimationSettings() {
+            state.animationSettings = {
+                enabled: document.getElementById('enableAnimations').checked,
+                duration: parseInt(document.getElementById('animationDuration').value) * 1000
+            };
+            
+            localStorage.setItem('bikiniVaultAnimationSettings', JSON.stringify(state.animationSettings));
+            startProductAnimations();
+            showNotification('Animation settings saved!', 'success');
+        }
+
+        function updateAdminCredentials() {
+            const currentUsername = document.getElementById('currentUsername').value;
+            const newUsername = document.getElementById('newUsername').value;
+            const currentPrimary = document.getElementById('currentPrimaryPassword').value;
+            const newPrimary = document.getElementById('newPrimaryPassword').value;
+            const currentSecondary = document.getElementById('currentSecondaryPassword').value;
+            const newSecondary = document.getElementById('newSecondaryPassword').value;
+            
+            const msgEl = document.getElementById('passwordChangeMessage');
+            
+            if (currentUsername !== state.adminCredentials.username) {
+                msgEl.style.background = '#fee2e2';
+                msgEl.style.color = '#dc2626';
+                msgEl.textContent = 'Current username is incorrect';
+                msgEl.style.display = 'block';
+                return;
+            }
+            
+            if (currentPrimary !== state.adminCredentials.primaryPassword || 
+                currentSecondary !== state.adminCredentials.secondaryPassword) {
+                msgEl.style.background = '#fee2e2';
+                msgEl.style.color = '#dc2626';
+                msgEl.textContent = 'Current passwords are incorrect';
+                msgEl.style.display = 'block';
+                return;
+            }
+            
+            if (newPrimary && newPrimary.length < 8) {
+                msgEl.style.background = '#fee2e2';
+                msgEl.style.color = '#dc2626';
+                msgEl.textContent = 'New primary password must be at least 8 characters';
+                msgEl.style.display = 'block';
+                return;
+            }
+            
+            if (newSecondary && newSecondary === newPrimary) {
+                msgEl.style.background = '#fee2e2';
+                msgEl.style.color = '#dc2626';
+                msgEl.textContent = 'Secondary password must be different from primary';
+                msgEl.style.display = 'block';
+                return;
+            }
+            
+            if (newUsername) state.adminCredentials.username = newUsername;
+            if (newPrimary) state.adminCredentials.primaryPassword = newPrimary;
+            if (newSecondary) state.adminCredentials.secondaryPassword = newSecondary;
+            
+            localStorage.setItem('bikiniVaultAdminCredentials', JSON.stringify(state.adminCredentials));
+            
+            document.getElementById('currentUsername').value = state.adminCredentials.username;
+            document.getElementById('newUsername').value = '';
+            document.getElementById('currentPrimaryPassword').value = '';
+            document.getElementById('newPrimaryPassword').value = '';
+            document.getElementById('currentSecondaryPassword').value = '';
+            document.getElementById('newSecondaryPassword').value = '';
+            
+            msgEl.style.background = '#d1fae5';
+            msgEl.style.color = '#065f46';
+            msgEl.textContent = 'Credentials updated successfully!';
+            msgEl.style.display = 'block';
+            
+            setTimeout(() => {
+                msgEl.style.display = 'none';
+            }, 3000);
+        }
+
+        function exportData() {
+            const exportData = {
+                orders: state.orders,
+                products: products,
+                analytics: {
+                    totalOrders: state.orders.length,
+                    totalRevenue: state.orders.reduce((sum, order) => sum + order.total, 0),
+                    totalTax: state.orders.reduce((sum, order) => sum + (order.tax || 0), 0),
+                    uniqueCustomers: new Set(state.orders.map(order => order.customer.phone)).size,
+                    cartItems: state.cart.length,
+                    totalStock: products.reduce((sum, p) => sum + p.stock, 0)
+                },
+                settings: {
+                    socialLinks: state.socialLinks,
+                    footerContent: state.footerContent,
+                    animationSettings: state.animationSettings
+                }
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `bikini-vault-data-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        // === PRODUCT MANAGEMENT ===
+        function loadProductList() {
+            const container = document.getElementById('productList');
+            const countEl = document.getElementById('productCount');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            countEl.textContent = products.length;
+            
+            products.forEach(product => {
+                const div = document.createElement('div');
+                div.className = 'product-list-item';
+                div.style.cssText = `
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 0.75rem;
+                    margin-bottom: 0.5rem;
+                    background: white;
+                    border-radius: var(--radius);
+                    border: 1px solid #e2e8f0;
+                    cursor: pointer;
+                    transition: var(--transition);
+                `;
+                div.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600; color: var(--navy);">${product.name}</div>
+                        <div style="font-size: 0.8rem; color: #6b7280;">₦${formatPrice(product.price)} • Stock: ${product.stock}</div>
+                    </div>
+                    <div>
+                        <button class="edit-product-btn" data-id="${product.id}" style="background: none; border: none; color: var(--turquoise); cursor: pointer; padding: 0.5rem;">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                `;
+                
+                div.querySelector('.edit-product-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    loadProductEditor(product.id);
+                });
+                
+                div.addEventListener('click', () => {
+                    loadProductEditor(product.id);
+                });
+                
+                container.appendChild(div);
+            });
+        }
+
+        function loadProductEditor(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const editor = document.getElementById('productEditor');
+            const form = document.getElementById('productEditorForm');
+            
+            editor.style.display = 'block';
+            
+            form.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Product Name</label>
+                    <input type="text" id="editProductName" value="${product.name}" class="product-editor-form">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Price (₦)</label>
+                    <input type="number" id="editProductPrice" value="${product.price}" class="product-editor-form">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Original Price (₦)</label>
+                    <input type="number" id="editProductOriginalPrice" value="${product.originalPrice || ''}" class="product-editor-form" placeholder="Leave empty if not on sale">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Stock Quantity</label>
+                    <input type="number" id="editProductStock" value="${product.stock}" class="product-editor-form">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Category</label>
+                    <select id="editProductCategory" class="product-editor-form">
+                        <option value="Premium" ${product.category === 'Premium' ? 'selected' : ''}>Premium</option>
+                        <option value="New" ${product.category === 'New' ? 'selected' : ''}>New Arrival</option>
+                        <option value="Sale" ${product.category === 'Sale' ? 'selected' : ''}>Sale</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Description</label>
+                    <textarea id="editProductDescription" class="product-editor-form" rows="3">${product.description}</textarea>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Image URL</label>
+                    <input type="text" id="editProductImage" value="${product.image}" class="product-editor-form">
+                    <small style="color: #6b7280;">Use image URLs from Media Library or external sources</small>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Badge Text</label>
+                    <input type="text" id="editProductBadge" value="${product.badge || ''}" class="product-editor-form" placeholder="e.g., Hot Seller, New Arrival">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="editProductSale" ${product.sale ? 'checked' : ''}>
+                        On Sale
+                    </label>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="saveProduct(${productId})" style="flex: 1; padding: 0.75rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button onclick="document.getElementById('productEditor').style.display = 'none'" style="flex: 1; padding: 0.75rem; background: #e2e8f0; color: #4b5563; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600;">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            editor.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveProduct(productId) {
+            const productIndex = products.findIndex(p => p.id === productId);
+            if (productIndex === -1) return;
+            
+            products[productIndex] = {
+                ...products[productIndex],
+                name: document.getElementById('editProductName').value,
+                price: parseInt(document.getElementById('editProductPrice').value) || 0,
+                originalPrice: parseInt(document.getElementById('editProductOriginalPrice').value) || undefined,
+                stock: parseInt(document.getElementById('editProductStock').value) || 0,
+                category: document.getElementById('editProductCategory').value,
+                description: document.getElementById('editProductDescription').value,
+                image: document.getElementById('editProductImage').value,
+                badge: document.getElementById('editProductBadge').value || undefined,
+                sale: document.getElementById('editProductSale').checked
+            };
+            
+            localStorage.setItem('bikiniVaultProducts', JSON.stringify(products));
+            
+            renderProducts();
+            renderSaleProducts();
+            loadProductList();
+            
+            document.getElementById('productEditor').style.display = 'none';
+            showNotification('Product updated successfully!', 'success');
+        }
+
+        // === ORDER MANAGEMENT ===
+        function loadOrderManagement() {
+            const container = document.getElementById('ordersList');
+            if (!container) return;
+            
+            let filteredOrders = state.orders;
+            const activeFilter = document.querySelector('.order-filter.active');
+            if (activeFilter && activeFilter.dataset.filter !== 'all') {
+                filteredOrders = state.orders.filter(order => order.status === activeFilter.dataset.filter);
+            }
+            
+            if (filteredOrders.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #6b7280;">
+                        <i class="fas fa-shopping-bag" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                        <p>No orders found</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredOrders.map(order => `
+                <div style="background: white; padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem; border-left: 4px solid ${getStatusColor(order.status)};">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--navy);">Order #${order.id.toString().slice(-6)}</div>
+                            <div style="font-size: 0.875rem; color: #6b7280;">${order.customer.name} • ${order.customer.phone}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; color: var(--coral);">₦${formatPrice(order.total)}</div>
+                            <span style="background: ${getStatusColor(order.status)}; 
+                                  color: white; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem;">
+                                ${order.status.toUpperCase()}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.875rem; color: #4b5563; margin-bottom: 0.5rem;">
+                        ${order.items.length} item(s) • ${order.date}
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button onclick="viewOrderDetails(${order.id})" style="padding: 0.4rem 0.8rem; background: var(--turquoise); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-size: 0.8rem;">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button onclick="updateOrderStatus(${order.id}, 'shipped')" ${order.status === 'paid' ? '' : 'disabled'} 
+                                style="padding: 0.4rem 0.8rem; background: ${order.status === 'paid' ? '#3b82f6' : '#9ca3af'}; color: white; border: none; border-radius: var(--radius); cursor: ${order.status === 'paid' ? 'pointer' : 'not-allowed'}; font-size: 0.8rem;">
+                            <i class="fas fa-shipping-fast"></i> Mark Shipped
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'paid': return '#10b981';
+                case 'pending': return '#f59e0b';
+                case 'shipped': return '#3b82f6';
+                default: return '#6b7280';
+            }
+        }
+
+        function viewOrderDetails(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            alert(`
+Order Details:
+-------------
+Order ID: #${order.id.toString().slice(-6)}
+Customer: ${order.customer.name}
+Phone: ${order.customer.phone}
+Address: ${order.customer.address}
+Date: ${order.date}
+Status: ${order.status.toUpperCase()}
+Payment Method: ${order.method}
+Reference: ${order.reference}
+
+Items:
+${order.items.map(item => `• ${item.name} x${item.quantity} - ₦${formatPrice(item.price)}`).join('\n')}
+
+Subtotal: ₦${formatPrice(order.subtotal || order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0))}
+Tax (10%): ₦${formatPrice(order.tax || 0)}
+Shipping: ₦${formatPrice(order.shipping || CONFIG.SHIPPING_FEE)}
+Total: ₦${formatPrice(order.total)}
+            `);
+        }
+
+        function updateOrderStatus(orderId, status) {
+            const orderIndex = state.orders.findIndex(o => o.id === orderId);
+            if (orderIndex === -1) return;
+            
+            state.orders[orderIndex].status = status;
+            localStorage.setItem('bikiniVaultOrders', JSON.stringify(state.orders));
+            
+            loadOrderManagement();
+            updateAnalytics();
+            showNotification(`Order #${orderId.toString().slice(-6)} marked as ${status}`, 'success');
+        }
+
+        // === IMAGE UPLOAD FUNCTIONS ===
+        function setupImageUpload() {
+            const uploadInput = document.getElementById('imageUploadInput');
+            const uploadArea = document.getElementById('imageUploadArea');
+            
+            if (!uploadInput || !uploadArea) return;
+            
+            uploadArea.addEventListener('click', () => uploadInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--turquoise)';
+                uploadArea.style.background = '#f0f9ff';
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#d1d5db';
+                uploadArea.style.background = 'white';
+            });
+            
+            uploadArea.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#d1d5db';
+                uploadArea.style.background = 'white';
+                
+                const files = Array.from(e.dataTransfer.files);
+                await handleImageUpload(files);
+            });
+            
+            uploadInput.addEventListener('change', async (e) => {
+                const files = Array.from(e.target.files);
+                await handleImageUpload(files);
+            });
+            
+            document.getElementById('clearAllImagesBtn').addEventListener('click', async () => {
+                if (confirm('Are you sure you want to delete all uploaded images?')) {
+                    await state.imageManager.clearAllImages();
+                    showNotification('All images cleared', 'success');
+                }
+            });
+        }
+
+        async function handleImageUpload(files) {
+            if (files.length === 0) return;
+            
+            const progressBar = document.getElementById('uploadProgress');
+            const progressPercent = document.getElementById('uploadPercent');
+            const progressBarFill = document.getElementById('uploadProgressBar');
+            
+            progressBar.style.display = 'block';
+            
+            let uploaded = 0;
+            const total = files.length;
+            
+            for (const file of files) {
+                try {
+                    await state.imageManager.uploadImages([file]);
+                    uploaded++;
+                    
+                    const percent = Math.round((uploaded / total) * 100);
+                    progressPercent.textContent = `${percent}%`;
+                    progressBarFill.style.width = `${percent}%`;
+                    
+                } catch (error) {
+                    showError(`Failed to upload ${file.name}: ${error}`);
+                }
+            }
+            
+            setTimeout(() => {
+                progressBar.style.display = 'none';
+                progressPercent.textContent = '0%';
+                progressBarFill.style.width = '0%';
+            }, 1000);
+            
+            showNotification(`${uploaded} image(s) uploaded successfully`, 'success');
+        }
+
+        function copyImageURL(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('Image URL copied to clipboard', 'success');
+            });
+        }
+
+        async function deleteUploadedImage(imageId) {
+            if (confirm('Delete this image?')) {
+                await state.imageManager.deleteImage(imageId);
+                showNotification('Image deleted', 'success');
+            }
+        }
+
+        // === PAYMENT FUNCTIONS ===
+        function updateTransferDetails() {
+            document.getElementById('bankName').textContent = CONFIG.BANK_DETAILS.name;
+            document.getElementById('accountNumber').textContent = CONFIG.BANK_DETAILS.account;
+            document.getElementById('accountName').textContent = CONFIG.BANK_DETAILS.accountName;
+        }
+
+        function copyAccountDetails() {
+            const text = `Bank: ${CONFIG.BANK_DETAILS.name}\nAccount: ${CONFIG.BANK_DETAILS.account}\nName: ${CONFIG.BANK_DETAILS.accountName}`;
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Bank details copied!', 'success');
+            });
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('deliveryAddress').value.trim();
+            const method = document.querySelector('.payment-option.active')?.dataset.method || 'card';
+            
+            if (!name || !phone || !address) {
+                showError('Please fill in all required fields');
+                return;
+            }
+            
+            if (method === 'transfer' && !document.getElementById('receiptUpload').files[0]) {
+                showError('Please upload your transfer receipt');
+                return;
+            }
+            
+            const totals = calculateCartTotals();
+            const order = {
+                id: Date.now(),
+                customer: { name, phone, address },
+                items: [...state.cart],
+                subtotal: totals.subtotal,
+                tax: totals.tax,
+                shipping: CONFIG.SHIPPING_FEE,
+                total: totals.total,
+                method: method,
+                status: method === 'transfer' ? 'pending' : 'paid',
+                date: new Date().toLocaleString('en-NG'),
+                reference: document.getElementById('transferRef').textContent
+            };
+            
+            state.orders.push(order);
+            localStorage.setItem('bikiniVaultOrders', JSON.stringify(state.orders));
+            
+            state.cart = [];
+            saveCart();
+            updateCartUI();
+            
+            closeCart();
+            
+            showNotification(`Order #${order.id} placed successfully!`, 'success');
+            
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('deliveryAddress').value = '';
+            
+            if (state.adminSession.isAuthenticated) {
+                updateAnalytics();
+                loadOrderManagement();
+            }
+        }
+
+        // === EVENT LISTENERS ===
+        function setupEventListeners() {
+            // Cart button
+            document.getElementById('cartBtnMain').addEventListener('click', openCart);
+            
+            // Close modals
+            document.getElementById('closeModal').addEventListener('click', closeCart);
+            document.getElementById('closeAdminModal').addEventListener('click', closeAdmin);
+            
+            // Secret admin access
+            document.getElementById('secretAdminBtn').addEventListener('click', openAdmin);
+            
+            // Admin functions
+            document.getElementById('adminLoginBtn').addEventListener('click', adminLogin);
+            document.getElementById('saveSocialLinks').addEventListener('click', saveSocialLinks);
+            document.getElementById('saveAnimationSettings').addEventListener('click', saveAnimationSettings);
+            document.getElementById('saveFooterContent').addEventListener('click', saveFooterContent);
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            document.getElementById('updateCredentialsBtn').addEventListener('click', updateAdminCredentials);
+            document.getElementById('logoutAllSessionsBtn').addEventListener('click', adminLogout);
+            
+            // Animation settings slider
+            document.getElementById('animationDuration').addEventListener('input', function() {
+                document.getElementById('durationValue').textContent = `${this.value}s`;
+            });
+            
+            // Admin tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    document.querySelectorAll('.admin-tab').forEach(t => {
+                        t.style.background = '#e2e8f0';
+                        t.style.color = 'var(--navy)';
+                    });
+                    this.style.background = 'var(--turquoise)';
+                    this.style.color = 'white';
+                    
+                    document.querySelectorAll('.admin-tab-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    document.getElementById(`${tabId}Tab`).style.display = 'block';
+                    
+                    if (tabId === 'media' && state.imageManager) {
+                        state.imageManager.displayUploadedImages();
+                    } else if (tabId === 'orders') {
+                        loadOrderManagement();
+                    } else if (tabId === 'analytics') {
+                        updateAnalytics();
+                    }
+                });
+            });
+            
+            // Order filters
+            document.querySelectorAll('.order-filter').forEach(filter => {
+                filter.addEventListener('click', function() {
+                    document.querySelectorAll('.order-filter').forEach(f => {
+                        f.style.background = '#e2e8f0';
+                        f.style.color = 'var(--navy)';
+                    });
+                    this.style.background = 'var(--turquoise)';
+                    this.style.color = 'white';
+                    
+                    loadOrderManagement();
+                });
+            });
+            
+            // Clear cart button
+            document.getElementById('clearCartBtn').addEventListener('click', () => {
+                document.getElementById('confirmationModal').classList.add('active');
+            });
+            
+            // Confirmation modal
+            document.getElementById('cancelClearBtn').addEventListener('click', () => {
+                document.getElementById('confirmationModal').classList.remove('active');
+            });
+            
+            document.getElementById('confirmClearBtn').addEventListener('click', () => {
+                clearCart();
+                document.getElementById('confirmationModal').classList.remove('active');
+            });
+            
+            // Payment options
+            document.querySelectorAll('.payment-option').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.payment-option').forEach(b => {
+                        b.classList.remove('active');
+                        b.style.borderColor = '#e2e8f0';
+                        b.style.background = 'white';
+                    });
+                    
+                    e.target.classList.add('active');
+                    e.target.style.borderColor = 'var(--turquoise)';
+                    e.target.style.background = 'rgba(64, 224, 208, 0.1)';
+                    
+                    const method = e.target.dataset.method;
+                    document.getElementById('bankTransferSection').style.display = 
+                        method === 'transfer' ? 'block' : 'none';
+                    
+                    if (method === 'transfer') {
+                        updateTransferDetails();
+                    }
+                });
+            });
+            
+            // Copy account button
+            document.getElementById('copyAccountBtn').addEventListener('click', copyAccountDetails);
+            
+            // Place order
+            document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+            
+            // Close modals on outside click
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    closeCart();
+                    closeAdmin();
+                    document.getElementById('confirmationModal').classList.remove('active');
+                }
+            });
+            
+            // Close on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeCart();
+                    closeAdmin();
+                    document.getElementById('confirmationModal').classList.remove('active');
+                }
+            });
+            
+            // Image upload setup
+            setTimeout(() => {
+                setupImageUpload();
+            }, 1000);
+        }
+
+        // === ADMIN ACCESS ===
+        function openAdmin() {
+            document.getElementById('adminModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').classList.remove('active');
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('adminLoginSection').style.display = 'block';
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPrimaryPassword').value = '';
+            document.getElementById('adminSecondaryPassword').value = '';
+            document.getElementById('adminLoginError').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const primaryPassword = document.getElementById('adminPrimaryPassword').value;
+            const secondaryPassword = document.getElementById('adminSecondaryPassword').value;
+            const errorEl = document.getElementById('adminLoginError');
+            
+            if (username === state.adminCredentials.username && 
+                primaryPassword === state.adminCredentials.primaryPassword &&
+                secondaryPassword === state.adminCredentials.secondaryPassword) {
+                
+                errorEl.style.display = 'none';
+                startAdminSession();
+                document.getElementById('adminLoginSection').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadAdminDashboard();
+                
+            } else {
+                errorEl.textContent = 'Invalid username or passwords';
+                errorEl.style.display = 'block';
+                document.getElementById('adminPrimaryPassword').style.borderColor = 'var(--error)';
+                document.getElementById('adminSecondaryPassword').style.borderColor = 'var(--error)';
+            }
+        }
+
+        // === UTILITY FUNCTIONS ===
+        function formatPrice(price) {
+            return price.toLocaleString('en-NG');
+        }
+
+        function showNotification(message, type = 'success') {
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius);
+                background: ${type === 'success' ? 'var(--turquoise)' : 
+                           type === 'info' ? 'var(--navy)' : 
+                           type === 'warning' ? 'var(--warning)' : 'var(--coral)'};
+                color: white;
+                z-index: 3000;
+                animation: slideInRight 0.3s ease-out;
+                box-shadow: var(--shadow);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                max-width: 400px;
+                word-break: break-word;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                                 type === 'info' ? 'info-circle' : 
+                                 type === 'warning' ? 'exclamation-triangle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            } else {
+                showNotification(message, 'error');
+            }
+        }
+
+        // === DATA MANAGEMENT ===
+        function loadData() {
+            const savedCart = localStorage.getItem('bikiniVaultCart');
+            state.cart = savedCart ? JSON.parse(savedCart) : [];
+            
+            const savedOrders = localStorage.getItem('bikiniVaultOrders');
+            state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+            
+            const savedAdmin = localStorage.getItem('bikiniVaultAdminCredentials');
+            if (savedAdmin) state.adminCredentials = JSON.parse(savedAdmin);
+            
+            const savedSocial = localStorage.getItem('bikiniVaultSocialLinks');
+            if (savedSocial) state.socialLinks = JSON.parse(savedSocial);
+            
+            const savedAnimations = localStorage.getItem('bikiniVaultAnimationSettings');
+            if (savedAnimations) state.animationSettings = JSON.parse(savedAnimations);
+            
+            const savedFooter = localStorage.getItem('bikiniVaultFooterContent');
+            if (savedFooter) state.footerContent = JSON.parse(savedFooter);
+            
+            const savedProducts = localStorage.getItem('bikiniVaultProducts');
+            if (savedProducts) {
+                const parsedProducts = JSON.parse(savedProducts);
+                products.splice(0, products.length, ...parsedProducts);
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('bikiniVaultCart', JSON.stringify(state.cart));
+        }
+
+        // === PRODUCT ANIMATIONS ===
+        function startProductAnimations() {
+            if (!state.animationSettings.enabled) return;
+            
+            state.activePopups.forEach(popup => popup.remove());
+            state.activePopups = [];
+            
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach((card, index) => {
+                const initialDelay = Math.random() * 25000 + 5000;
+                
+                setTimeout(() => {
+                    if (!state.animationSettings.enabled) return;
+                    
+                    createProductPopup(card, index);
+                    
+                    setInterval(() => {
+                        if (!state.animationSettings.enabled) return;
+                        createProductPopup(card, index);
+                    }, state.animationSettings.duration + Math.random() * 30000);
+                    
+                }, initialDelay);
+            });
+        }
+        
+        function createProductPopup(card, index) {
+            const product = products[index];
+            if (!product) return;
+            
+            const popup = document.createElement('div');
+            popup.className = 'product-popup';
+            
+            const messages = [
+                `🔥 ${product.badge}!`,
+                `✨ ${product.name.split(' ')[0]} is popular!`,
+                `⭐ Customers love this!`,
+                `🎯 Perfect for beach season!`,
+                `💫 Limited stock available!`
+            ];
+            
+            popup.textContent = messages[Math.floor(Math.random() * messages.length)];
+            
+            card.appendChild(popup);
+            state.activePopups.push(popup);
+            
+            setTimeout(() => {
+                popup.style.animation = 'popupDisappear 0.5s ease-out forwards';
+                setTimeout(() => {
+                    const idx = state.activePopups.indexOf(popup);
+                    if (idx > -1) state.activePopups.splice(idx, 1);
+                    popup.remove();
+                }, 500);
+            }, state.animationSettings.duration);
+        }
+
+        // === SCROLL EFFECTS ===
+        function setupScrollEffects() {
+            const header = document.getElementById('mainHeader');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // === INITIALIZE APP ===
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
